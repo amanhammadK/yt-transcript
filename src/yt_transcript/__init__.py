@@ -1,0 +1,116 @@
+"""Zero-dependency YouTube caption & subtitle toolkit."""
+
+from __future__ import annotations
+
+__version__ = "0.1.0"
+
+from .chapters import (
+    build_interval_chapters,
+    extract_chapters_from_description,
+    group_by_chapters,
+    parse_chapters_file,
+)
+from .cleaner import (
+    CleanOptions,
+    clean_transcript,
+    deduplicate_segments,
+    restitch_sentences,
+    strip_bracket_tags,
+    strip_fillers,
+)
+from .exporters import (
+    export_json,
+    export_markdown,
+    export_srt,
+    export_text,
+    export_transcript,
+    export_vtt,
+)
+from .fetcher import (
+    HttpClient,
+    HttpFetchError,
+    HttpResponse,
+    NoCaptionsError,
+    TranscriptError,
+    UrllibHttpClient,
+    VideoUnavailableError,
+    extract_video_id,
+    fetch_transcript,
+    fetch_video_metadata,
+    list_caption_tracks,
+    select_caption_track,
+)
+from .models import (
+    CaptionTrack,
+    Chapter,
+    ChapterGroup,
+    SearchMatch,
+    Segment,
+    Transcript,
+    VideoMetadata,
+    format_timestamp,
+    jump_url,
+    parse_timestamp,
+)
+from .parsers import (
+    detect_format,
+    load_transcript_file,
+    parse_captions,
+    parse_export_json,
+    parse_json3,
+    parse_srt,
+    parse_timedtext_xml,
+    parse_vtt,
+)
+from .search import search_transcript
+
+__all__ = [
+    "__version__",
+    "CaptionTrack",
+    "Chapter",
+    "ChapterGroup",
+    "CleanOptions",
+    "HttpClient",
+    "HttpFetchError",
+    "HttpResponse",
+    "NoCaptionsError",
+    "SearchMatch",
+    "Segment",
+    "Transcript",
+    "TranscriptError",
+    "UrllibHttpClient",
+    "VideoMetadata",
+    "VideoUnavailableError",
+    "build_interval_chapters",
+    "clean_transcript",
+    "deduplicate_segments",
+    "detect_format",
+    "export_json",
+    "export_markdown",
+    "export_srt",
+    "export_text",
+    "export_transcript",
+    "export_vtt",
+    "extract_chapters_from_description",
+    "extract_video_id",
+    "fetch_transcript",
+    "fetch_video_metadata",
+    "format_timestamp",
+    "group_by_chapters",
+    "jump_url",
+    "list_caption_tracks",
+    "load_transcript_file",
+    "parse_captions",
+    "parse_chapters_file",
+    "parse_export_json",
+    "parse_json3",
+    "parse_srt",
+    "parse_timedtext_xml",
+    "parse_timestamp",
+    "parse_vtt",
+    "restitch_sentences",
+    "search_transcript",
+    "select_caption_track",
+    "strip_bracket_tags",
+    "strip_fillers",
+]
